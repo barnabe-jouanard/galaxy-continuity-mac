@@ -32,13 +32,14 @@ jobs:
           flags=()
           if [[ "$CHANNEL" == preview ]]; then
             branch=preview; flags+=(--prerelease)
-            # One rolling preview: earlier pre-releases are removed so only the
-            # newest preview build stays listed (their git tags are kept).
-            while IFS= read -r previous; do
-              [[ -n "$previous" ]] && gh release delete "$previous" --yes || true
-            done < <(gh release list --limit 100 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease) | .tagName')
           fi
           if [[ "$CHANNEL" == stable && "$version" == *-* ]]; then echo 'Stable releases require a final version.'; exit 1; fi
           gh release create "v$version" --target "$branch" --title "Galaxy Continuity $version" --generate-notes "${flags[@]}" \
             "dist/GalaxyContinuity-$version-macOS-arm64.zip" \
             "dist/GalaxyContinuity-$version-offline-source.zip" "dist/SHA256SUMS-$version.txt"
+          if [[ "$CHANNEL" == preview ]]; then
+            # Retire superseded preview records only after the new release is published (keep git tags).
+            while IFS= read -r previous; do
+              [[ -n "$previous" && "$previous" != "v$version" ]] && gh release delete "$previous" --yes || true
+            done < <(gh release list --limit 100 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease) | .tagName')
+          fi

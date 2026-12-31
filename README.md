@@ -1,42 +1,34 @@
-# Galaxy Continuity for macOS
+<p align="center"><img src="docs/images/home-dashboard.png" width="820" alt="Galaxy Continuity One UI Home Dashboard"></p>
 
-[![Release: v1.1](https://img.shields.io/badge/release-v1.1-1472FF)](https://github.com/barnabe-jouanard/galaxy-continuity-mac/releases/latest)
-[![Platform: macOS 13+](https://img.shields.io/badge/platform-macOS%2013%2B-000000?logo=apple)](Package.swift)
-[![Swift: 6.0+](https://img.shields.io/badge/swift-6.0%2B-F05138?logo=swift)](Package.swift)
-[![Tests: 134 Passing](https://img.shields.io/badge/tests-134%20passing-00C471)](docs/V1_1.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_A_Coffee-clascheur-ffdd00?logo=buymeacoffee&logoColor=000)](https://buymeacoffee.com/clascheur)
+<h1 align="center">Galaxy Continuity for macOS</h1>
 
-**Galaxy Continuity** brings the Samsung Galaxy Book connected ecosystem natively to macOS—written in Swift and SwiftUI, speaking Samsung's wire protocols directly over Bluetooth Low Energy, Classic Bluetooth RFCOMM, LAN Wi-Fi, and Samsung's IMS cloud without requiring a Windows relay or an Android helper app.
+<p align="center">The Samsung Galaxy Book connected ecosystem natively on macOS in Swift &amp; SwiftUI.<br>Speaks Samsung's BLE, RFCOMM, LAN, and IMS protocols directly — no Windows relay or Android helper required.</p>
 
-![Galaxy Continuity — One UI Home Dashboard](docs/images/home-dashboard.png)
+<p align="center">
+  <a href="https://github.com/barnabe-jouanard/galaxy-continuity-mac/releases"><img src="https://img.shields.io/badge/release-v1.2--beta.2-1472FF" alt="Release v1.2-beta.2"></a>
+  <img src="https://img.shields.io/badge/platform-macOS%2013%2B-000000?logo=apple" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/swift-6.0%2B-F05138?logo=swift" alt="Swift 6.0+">
+  <a href="docs/V1_1.md"><img src="https://img.shields.io/badge/tests-136%20passing-00C471" alt="136 tests passing"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://buymeacoffee.com/clascheur" rel="nofollow"><img src="https://img.shields.io/badge/Buy_Me_A_Coffee-clascheur-ffdd00?logo=buymeacoffee&amp;logoColor=000" alt="Buy Me A Coffee"></a>
+</p>
 
+<p align="center"><a href="#what-it-does">Features</a> · <a href="#interface-preview">Screenshots</a> · <a href="#get-started">Get started</a> · <a href="#how-it-works">How it works</a> · <a href="#build-from-source">Build</a> · <a href="#known-limitations">Limitations</a> · <a href="#license">License</a></p>
 
-> Interface images are synthetic demos, not live account captures. Core clipboard and hotspot operation needs no Android helper.
+> **Disclaimer:** Interface images are synthetic demos, not live account captures. Core clipboard and hotspot features require no Android helper. Nearby clipboard/image transfer is separate from Samsung Internet calling; an overseas native tablet CMC call was owner-confirmed, which does not establish cloud clipboard support or overseas Mac audio.
 
-**Transport boundary:** nearby clipboard and large-image transfer are separate from Samsung Internet calling. An overseas native tablet CMC call was owner-confirmed; this does not establish cloud clipboard support or overseas Mac audio.
+> **Current preview (`v1.2-beta.2`):** Updates the packaged in-app updater to `barnabe-jouanard/galaxy-continuity-mac`, adds auto-refresh for expired account keys, and fixes the sidebar unfold animation. See [v1.1 release notes](docs/V1_1.md), [v1.0 release notes](docs/V1_0.md), and [privacy review](docs/PRIVACY_REVIEW.md).
 
-See [v1.1 release notes and validation](docs/V1_1.md), [v1.0 release notes](docs/V1_0.md), and [privacy review](docs/PRIVACY_REVIEW.md).
+## What it does
 
----
-
-## Highlights
-
-- **Smart Galaxy Book–Style Auto-Connect:** Connects automatically to nearby account Galaxy devices on launch, when they are detected via passive BLE advertisements, when your Mac wakes from sleep, and across Wi-Fi network transitions—with exponential backoff and one-click Pause/Resume.
-- **Native Samsung Account Enrollment:** Sign in with your Samsung account directly on macOS (`ASWebAuthenticationSession` + PKCE) to generate an independent RSA-2048 PKCS#10 certificate (`KC01`) and fetch your account continuity keys and registered Galaxy devices.
-- **Bidirectional Clipboard Sync (Text, HTML & Images):** Copy text, rich HTML, screenshots, or photos (`PNG` and `JPEG` validated; content and format limits apply) on your Galaxy phone, tablet, Galaxy Book, or Mac and paste (`⌘V`) on the other device automatically.
-- **Phone Calls via Samsung CMC:** Place and answer cellular calls from your Mac over Wi-Fi and the Internet using Samsung Call & Text on Other Devices (`SIP/TLS`, RFC 3311 early `UPDATE`, `AMR-WB 16 kHz`, and `SDES SRTP` with macOS `VoiceProcessingIO` echo cancellation), with contact display enrichment, automatic calling OAuth token recovery, and wake/reconnect recovery. An optional SIP-disabled setting also bridges calls directly into Apple's native `Phone.app` (`callservicesd`) with emergency-number passthrough and crash-loop protection.
-- **Nearby Devices & Unified Status:** Only physically detected or connected peers are listed, with unified status and reported battery badges across the UI. Start Storage Share or Multi Control per device, independently of the clipboard connection.
-- **Native Apple Batteries Widget (macOS 14+):** Publishes fresh authenticated Galaxy battery readings to macOS's native Batteries widget via IOKit accessory power sources (with a phone-shaped glyph for phones and automatic cleanup on sleep, disconnect, or quit; [research](docs/research/battery-widget.md)).
-- **Contacts:** Load local Mac contacts with explicit permission and select a number to fill the dialer. Nothing is uploaded or called automatically.
-- **Updates:** Stable uses `main` releases; Preview uses `preview` releases. Checks are manual, or optional once per day at launch. Stable is the default for new installs; public release downloads need no GitHub token. Downloads require GitHub SHA-256, archive bounds and app-signature checks.
-- **Galaxy Buds Auto Switch:** Seamlessly switches paired Galaxy Buds (such as Galaxy Buds3 Pro) to your Mac when macOS audio playback begins, using Samsung's TWU (`0xFC..0xCC`) RFCOMM protocol and MDE Auto Switch V3. On macOS 14.2+, an optional process-activity filter excludes system alerts from takeover decisions without recording audio; app notifications may still count.
-- **Storage Share (Wireless Finder Mount):** Browse your Galaxy phone's internal storage directly in macOS Finder (`/Volumes/media`) over MCF SDK AppId `10` + temporary per-session SMB credentials, with a reversible host-scoped SMB 2 compatibility lease.
-- **Multi Control (Shared Mouse & Keyboard):** Control your Galaxy phone or tablet with your Mac's trackpad, mouse, and keyboard over MCF SDK AppId `1` with a dedicated `.userInteractive` worker-thread 6 ms UDP pointer pipeline, DSCP CS6 (`IP_TOS 0xC0`) UDP QoS marking, 1-in-12 trackpad scroll decimation (`WheelPacer`), and direct worker-thread TCP sending for keys, clicks, and wheels. Arrange devices around a Mac display and optionally cross a shared screen edge; Escape always releases input. Screen-edge switching was accepted by the owner; multi-monitor and long sleep/wake behavior still need broader testing.
-- **Auto Hotspot:** Choose any detected Galaxy phone or tablet and request its mobile hotspot (cellular tethering is required) over the authenticated MCF channel (`AutoHotspotMDE`) and join its Wi-Fi network automatically via CoreWLAN. Queries run on demand only with a 20 s answer cache, and devices that decline are excluded for 24 h. On SIP-disabled Macs, an optional **SIP Features** toggle also shows the Galaxy as a native Personal Hotspot entry in the macOS Wi-Fi menu ([research](docs/research/auto-hotspot.md)).
-- **One UI Design & Menu Bar Extra:** Native SwiftUI pages, quick tiles, grouped **SIP Features** and **Advanced & Migration Tools** in Settings, an original app icon, and a persistent menu bar. Closing the main window hides the Dock icon; Show Window or opening the app recreates it.
-
----
+- **Auto-connect to nearby Galaxy devices** on launch, passive BLE detection, Mac wake, and Wi-Fi changes with exponential backoff.
+- **Enroll natively via Samsung Account** (`ASWebAuthenticationSession` + PKCE) with an independent RSA-2048 PKCS#10 certificate (`KC01`).
+- **Sync clipboard text, HTML, and images** bidirectionally between Galaxy phones, tablets, Galaxy Books, and your Mac.
+- **Place and answer cellular calls via Samsung CMC** (`SIP/TLS`, `AMR-WB 16 kHz`, `SDES SRTP` with echo cancellation), plus optional SIP-disabled `Phone.app` bridging.
+- **Auto-switch Galaxy Buds** over Samsung TWU RFCOMM (`0xFC..0xCC`) when macOS audio playback starts.
+- **Mount Galaxy phone storage wirelessly** in Finder (`/Volumes/media`) via MCF SDK AppId `10` and per-session SMB credentials.
+- **Share your Mac mouse, trackpad, and keyboard** with Multi Control (6 ms UDP pointer pipeline, DSCP CS6, `WheelPacer`, and screen-edge crossing).
+- **Trigger Auto Hotspot & Apple Batteries widget** over authenticated MCF channels and IOKit accessory power sources (macOS 14+).
 
 ## Interface Preview
 
@@ -44,99 +36,88 @@ See [v1.1 release notes and validation](docs/V1_1.md), [v1.0 release notes](docs
 |---|---|---|
 | ![Phone Calls](docs/images/phone-calls.png) | ![Galaxy Buds](docs/images/galaxy-buds.png) | ![Nearby Devices](docs/images/nearby-devices.png) |
 
----
-
 ## Feature & Protocol Overview
 
 | Capability | Protocol / Transport | Key Implementation Files |
 |---|---|---|
-| **Samsung Account & CSR Enrollment** | OAuth PKCE (`boz0m1awhe`) + RSA-2048 PKCS#10 CSR (`KC01`) | `NativeSignIn.swift`, `Enrollment.swift`, `ProfileStore.swift` |
-| **BLE & Bonjour Discovery** | BLE `75 00 02 18` SHA-256 XOR table + L2CAP CoC (PSM `128`) + `_mcfds._tcp` | `BluetoothDiscovery.swift`, `BluetoothChannel.swift`, `Discovery.swift`, `NearbyPeers.swift` |
-| **MCF Handshake & Framing** | 3-message AES-GCM + P-256 ECDH → AES-256-CBC `CommandPacket` | `Authentication.swift`, `AuthenticationResponder.swift`, `Transport.swift`, `Wire.swift` |
-| **Clipboard Sync (Text, HTML, Images)** | Handler `2` (`Command 4` gzip JSON) + AppId `102` `ProtoData` + `SemImageClipData` | `ClipboardSession.swift`, `ClipboardTransfer.swift`, `CommandHandover.swift`, `KeyboardClipArchive.swift`, `LANPresence.swift` |
-| **Auto Hotspot** | Handler `6` / AppId `4` (`AutoHotspotMDE`) + CoreWLAN + optional Wi-Fi menu hook | `Hotspot.swift`, `WiFiMenuHotspot.swift`, `GalaxyContinuityWiFiMenuHook.m` |
-| **Apple Batteries Widget** | IOKit `Accessory Source` power source publication (`batteryLevel`) | `GalaxyBatteryPublisher.swift`, `DeviceBatteryBadge.swift` |
-| **Phone Calls (Samsung CMC)** | ACS/Entitlement + `pc_` lease + SIP/TLS + SDP + AMR-WB/16000 + SDES SRTP + optional `Phone.app` hook | `CallingAccount.swift`, `CallingRegistration.swift`, `CallingSIPDispatcher.swift`, `CallingDialog.swift`, `CallingSDP.swift`, `CallingMediaSession.swift`, `CallingAudio.swift`, `PhoneAppBridge.swift`, `CallingEmergencyGuard.swift`, `GalaxyContinuityPhoneHook.m` |
-| **Galaxy Buds Auto Switch** | IOBluetooth RFCOMM TWU (`0xFC..0xCC`, CRC-16/XMODEM) + CoreAudio | `BudsProtocol.swift`, `BudsConnection.swift`, `BudsAudio.swift`, `BudsPanel.swift` |
-| **Storage Share** | MCF SDK AppId `10` (`#`-delimited messages) + `NetFS` + scoped SMB 2 lease | `FeatureSession.swift`, `StorageShare.swift`, `SMBCompatibility.swift` |
-| **Multi Control** | MCF SDK AppId `1` JSON + UDP/TCP binary `M`/`W`/`C`/`K` + 6 ms worker pacer + `WheelPacer` + DSCP CS6 | `MultiControl.swift`, `PointerPipeline.swift`, `PointerPacer.swift`, `PointerSender.swift`, `PointerTelemetry.swift`, `PhoneInputCapture.swift` |
+| **Account & CSR Enrollment** | OAuth PKCE (`boz0m1awhe`) + RSA-2048 PKCS#10 CSR (`KC01`) | `NativeSignIn.swift`, `Enrollment.swift`, `ProfileStore.swift` |
+| **BLE & Bonjour Discovery** | BLE `75 00 02 18` SHA-256 XOR + L2CAP CoC (PSM `128`) + `_mcfds._tcp` | `BluetoothDiscovery.swift`, `BluetoothChannel.swift`, `Discovery.swift` |
+| **MCF Handshake & Framing** | 3-message AES-GCM + P-256 ECDH → AES-256-CBC `CommandPacket` | `Authentication.swift`, `Transport.swift`, `Wire.swift` |
+| **Clipboard Sync** | Handler `2` (`Command 4` gzip JSON) + AppId `102` `ProtoData` | `ClipboardSession.swift`, `ClipboardTransfer.swift`, `LANPresence.swift` |
+| **Auto Hotspot** | Handler `6` / AppId `4` (`AutoHotspotMDE`) + CoreWLAN | `Hotspot.swift`, `WiFiMenuHotspot.swift`, `GalaxyContinuityWiFiMenuHook.m` |
+| **Apple Batteries Widget** | IOKit `Accessory Source` power source publication | `GalaxyBatteryPublisher.swift`, `DeviceBatteryBadge.swift` |
+| **Phone Calls (CMC)** | ACS/Entitlement + `pc_` lease + SIP/TLS + AMR-WB + SDES SRTP | `CallingAccount.swift`, `CallingMediaSession.swift`, `PhoneAppBridge.swift` |
+| **Galaxy Buds Auto Switch** | IOBluetooth RFCOMM TWU (`0xFC..0xCC`, CRC-16/XMODEM) | `BudsProtocol.swift`, `BudsConnection.swift`, `BudsAudio.swift` |
+| **Storage Share** | MCF SDK AppId `10` + `NetFS` + scoped SMB 2 lease | `FeatureSession.swift`, `StorageShare.swift`, `SMBCompatibility.swift` |
+| **Multi Control** | MCF SDK AppId `1` + 6 ms UDP/TCP binary `M`/`W`/`C`/`K` | `MultiControl.swift`, `PointerPipeline.swift`, `PointerPacer.swift` |
 
----
+## Get started
 
-## Building from Source
+1. Download the latest macOS Apple Silicon archive from [GitHub Releases](https://github.com/barnabe-jouanard/galaxy-continuity-mac/releases).
+2. Extract `Galaxy Continuity Lab.app`, move it to `/Applications/`, and open it.
+3. Sign in with your Samsung Account directly inside the app to enroll this Mac and fetch nearby Galaxy devices.
+4. Pick **Stable** (`main`) or **Preview** (`preview`) under **Settings → App Updates**. Checks are manual or optional once daily; public downloads require no GitHub token and verify SHA-256, archive bounds, and code signature.
 
-### Prerequisites
-- **macOS 13.0 or later** (Apple Silicon or Intel)
-- **Xcode Command Line Tools** (`xcode-select --install`)
-- **Python 3** (used by `scripts/bootstrap-calling.py` to download and verify the SHA-256 hashes of `libsrtp 2.6.0`, `opencore-amr 0.1.6`, and `vo-amrwbenc 0.1.3`)
+## How it works
 
-### Build & Run
+```mermaid
+flowchart LR
+  A["BLE / Bonjour (_mcfds._tcp)"] --> B["MCF Auth (P-256 ECDH + AES)"]
+  B --> C["Clipboard / Hotspot / Storage"]
+  B --> D["Multi Control (UDP/TCP)"]
+  E["Samsung Account (OAuth + CSR)"] --> F["CMC Calling (SIP/TLS + SRTP)"]
+```
+
+## Build from source
+
+Requires **macOS 13.0+**, **Xcode Command Line Tools** (`xcode-select --install`), and **Python 3** (for `scripts/bootstrap-calling.py`, which downloads and SHA-256 verifies `libsrtp 2.6.0`, `opencore-amr 0.1.6`, and `vo-amrwbenc 0.1.3`).
+
 ```bash
-# Clone the repository
 git clone https://github.com/barnabe-jouanard/galaxy-continuity-mac.git
 cd galaxy-continuity-mac
 
-# Bootstrap calling C libraries, run all 134 unit tests + hook tests, and build the signed release app
+# Bootstrap calling C libraries, run tests, and build the signed app
 bash scripts/build-macos.sh
 
-# Install to /Applications and launch
+# Install and launch
 cp -R "dist/Galaxy Continuity Lab.app" /Applications/
 open "/Applications/Galaxy Continuity Lab.app"
 ```
 
-For completely air-gapped builds where `vendor/calling-sources/*.tar.gz` are already present:
+For air-gapped builds where `vendor/calling-sources/*.tar.gz` are already present:
+
 ```bash
 bash scripts/build-offline-macos.sh
 ```
 
----
-
-## Command-Line Interface (`continuity`)
-
-Building the project also produces `dist/continuity`, a CLI tool for diagnostics and scripting:
+Diagnostics CLI (`dist/continuity`):
 
 ```bash
-# Show version
-./dist/continuity --version
-
-# Discover nearby Samsung MCF devices over Bonjour (_mcfds._tcp)
-./dist/continuity discover 8
-
-# Scan for Samsung BLE continuity advertisements
-./dist/continuity ble-scan 8
-
-# Authenticate with your Galaxy phone over BLE L2CAP
-./dist/continuity ble-auth
-
-# Request and print Auto Hotspot status over BLE
-./dist/continuity hotspot
-
-# List paired Galaxy Buds and test TWU multipoint takeover
-./dist/continuity buds
-./dist/continuity buds-connect <bt-address> --take-audio
-
-# Verify Samsung CMC calling account & P-CSCF SIP/TLS registration
-./dist/continuity cmc-check
-./dist/continuity cmc-register 30
+./dist/continuity --version            # print version
+./dist/continuity discover 8           # Bonjour _mcfds._tcp scan
+./dist/continuity ble-scan 8           # Samsung BLE continuity scan
+./dist/continuity ble-auth             # authenticate over BLE L2CAP
+./dist/continuity hotspot              # request Auto Hotspot status
+./dist/continuity buds                 # list paired Galaxy Buds
+./dist/continuity cmc-check            # verify CMC calling account
 ```
 
----
+| Read more | Purpose |
+| :--- | :--- |
+| [docs/README.md](docs/README.md) | Reverse engineering & architecture hub |
+| [docs/V1_1.md](docs/V1_1.md) | v1.1 release notes and validation |
+| [docs/BETA_3.md](docs/BETA_3.md) | Multi-device clipboard acceptance notes |
+| [docs/research/battery-widget.md](docs/research/battery-widget.md) | Native Apple Batteries widget notes |
+| [docs/research/auto-hotspot.md](docs/research/auto-hotspot.md) | Auto Hotspot & Wi-Fi menu research |
+| [ROADMAP.md](ROADMAP.md) | Open milestones and planned extensions |
 
-## Reverse-Engineering Documentation & Roadmap
+## Known limitations
 
-- **[Reverse Engineering & Architecture Hub (`docs/README.md`)](docs/README.md)** — Detailed protocol specifications, cryptographic flows, packet layouts, and chronological engineering journal notes.
-- **[Validation Matrix (`docs/research/validation.md`)](docs/research/validation.md)** — Breakdown of all 100 automated tests and live hardware verification results.
-- **[Engineering Roadmap & Todo List (`ROADMAP.md`)](ROADMAP.md)** — All open tasks, reliability benchmarks, and planned protocol extensions.
-- **[Third-Party Notices (`docs/THIRD_PARTY_NOTICES.md`)](docs/THIRD_PARTY_NOTICES.md)** — Licenses for bundled open-source components (`libsrtp`, `opencore-amr`, `vo-amrwbenc`, and `samsung-re-health` reference).
-
----
+- **Clipboard sync is local-proximity only:** not a cloud broadcast or Internet relay; discovery and account auth remain required.
+- **Multi Control edge switching:** multi-monitor setups and long sleep/wake cycles still need broader testing (`Escape` always releases input).
+- **Optional SIP-disabled hooks:** native `Phone.app` call bridging and native Wi-Fi menu Personal Hotspot entries require SIP disabled.
+- **Legacy GitHub update tokens:** a successful anonymous update check deletes any token saved by a previous private build; revoking it on GitHub remains a separate account action.
 
 ## License
 
 Released under the [MIT License](LICENSE). See [docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md) for third-party library licenses.
-
-### Clipboard connections and updates
-
-Clipboard Sync is one switch for sending and receiving. The Mac automatically authenticates nearby account phones and tablets individually and shares fresh Mac copies with each connected peer, alongside Galaxy Book LAN sessions. There is no phone/tablet picker or per-device activation button. Discovery and account authentication remain required; this is not a cloud broadcast or an Internet clipboard relay. Multi-device live acceptance is recorded in [Beta 3](docs/BETA_3.md).
-
-Public updates work without a GitHub token. The temporary access controls were removed in v1.0. A successful anonymous update check deletes any token saved by a previous private build; revoking that token in GitHub remains a separate account action. Stable follows published `main` releases and Preview follows published `preview` releases.
